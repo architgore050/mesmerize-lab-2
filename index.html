@@ -393,7 +393,7 @@ const nio=new IntersectionObserver(es=>es.forEach(e=>{
 ["studies","notes"].forEach(id=>nio.observe($(id)));
 /* ---------- keyboard jumps ---------- */
 addEventListener("keydown",e=>{
-  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
   const n=parseInt(e.key,10);
   if(n>=1&&n<=5)location.href=BASE+STUDIES[n-1].file;
 });
