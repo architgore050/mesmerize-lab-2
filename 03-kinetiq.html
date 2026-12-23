@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KINETIQ — we make brands move · Mesmerize Vol.II</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5/index.css">
+<style>
+:root{
+  --bg:#0b0b0e; --panel:#121216; --line:#232329; --txt:#f4f2ec; --dim:#8f8d96;
+  --volt:#d8ff3a; --red:#ff4d2e; --blue:#4d7cff; --mag:#ff2e88; --teal:#3de8c8;
+  --disp:'Archivo Black',sans-serif; --sans:'Space Grotesk Variable',sans-serif; --mono:'JetBrains Mono Variable',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);overflow-x:hidden}
+body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
+::selection{background:var(--volt);color:#101200}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#0b0b0e}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--volt),var(--mag));border-radius:99px;border:3px solid #0b0b0e}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#eaff7a,#ff6aa8)}
+html{scrollbar-width:thin;scrollbar-color:#d8ff3a88 #0b0b0e}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.055;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="140" height="140" filter="url(%23n)"/></svg>')}
+nav{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;display:flex;align-items:center;gap:22px;padding:0 26px;background:#0b0b0ed9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--disp);font-size:19px;letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--volt);transition:color .6s}
+.nav-links{display:flex;gap:4px;margin-left:12px}
+.nav-links a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);padding:8px 12px;border-radius:99px;transition:.25s}
+.nav-links a:hover{color:var(--txt)}
+.nav-links a.cur{color:#101200;background:var(--volt)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.snd{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--teal);border:1px solid #3de8c844;padding:7px 11px;border-radius:99px;transition:.2s}
+.snd.off{color:var(--dim);border-color:var(--line)}
+.nav-cta{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;color:#101200;background:var(--volt);padding:10px 16px;border-radius:99px;transition:background .6s,transform .2s;display:inline-block}
+.nav-cta:hover{transform:translateY(-1px)}
+.back{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim);border:1px solid var(--line);padding:7px 10px;border-radius:99px;transition:.2s}
+.back:hover{color:var(--volt);border-color:var(--volt)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--volt),var(--mag));width:0%;box-shadow:0 0 12px var(--volt)}
+section{scroll-margin-top:84px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px 26px 60px;position:relative;overflow:hidden}
+.ghost{position:absolute;top:8%;left:-4%;font-family:var(--disp);font-size:clamp(120px,24vw,340px);color:transparent;-webkit-text-stroke:1px #1e1e24;white-space:nowrap;pointer-events:none;animation:ghostmove 40s linear infinite alternate;will-change:transform}
+@keyframes ghostmove{from{transform:translateX(0) skewY(var(--sk,0deg))}to{transform:translateX(-12%) skewY(var(--sk,0deg))}}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--dim);margin-bottom:26px;display:flex;align-items:center;gap:12px}
+.kicker b{color:var(--volt);font-weight:400;transition:color .6s}
+.kicker::before{content:"";width:34px;height:1px;background:var(--volt);transition:background .6s}
+.stack{font-family:var(--disp);font-size:clamp(52px,10.5vw,150px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+.stack .l1{color:transparent;-webkit-text-stroke:1.5px var(--txt)}
+.stack .l2{color:var(--txt)}
+.wordwrap{overflow:hidden;padding:.06em 0;margin:-.06em 0}
+#word{display:inline-block;color:var(--volt);transition:color .6s;will-change:transform}
+#word span{display:inline-block;transition:transform .55s cubic-bezier(.2,.9,.25,1),opacity .4s;will-change:transform}
+#word span.out{transform:translateY(-115%) rotate(-5deg);opacity:0}
+#word span.pre{transform:translateY(115%) rotate(4deg);opacity:0;transition:none}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:44px;flex-wrap:wrap}
+.hero-foot p{max-width:400px;color:var(--dim);font-size:14.5px;line-height:1.7}
+.hero-foot p b{color:var(--txt);font-weight:500}
+.magnet{display:inline-block}
+.magnet>span{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;color:#101200;background:var(--volt);padding:18px 28px;border-radius:99px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),background .6s,box-shadow .3s;box-shadow:0 0 0 0 transparent}
+.magnet:hover>span{box-shadow:0 10px 44px color-mix(in srgb,var(--volt) 45%,transparent)}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--dim);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+.tickers{padding:34px 0 44px;overflow:hidden}
+.ticker{white-space:nowrap;will-change:transform}
+.t1{transform:rotate(-1.6deg) skewY(var(--sk,0deg));background:var(--volt);color:#101200;border-top:1px solid #10120022;border-bottom:1px solid #10120022;transition:background .6s}
+.t2{transform:rotate(1.1deg) skewY(var(--sk,0deg));margin-top:-6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0e0e12}
+.tick-track{display:inline-flex;animation:marq 26s linear infinite}
+.t2 .tick-track{animation-direction:reverse;animation-duration:34s}
+.tick-half{display:inline-flex;font-family:var(--disp);font-size:clamp(20px,3vw,34px);padding:12px 0;text-transform:uppercase}
+.tick-half span{padding:0 18px}
+.t2 .tick-half{color:transparent;-webkit-text-stroke:1px #3a3a44}
+.t2 .tick-half span:nth-child(odd){color:var(--volt);-webkit-text-stroke:0;transition:color .6s}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:70px 0 34px}
+.sec-head h2{font-family:var(--disp);font-size:clamp(30px,4.5vw,54px);text-transform:uppercase}
+.sec-head h2 i{font-style:normal;color:var(--volt);transition:color .6s}
+.sec-head span{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.2em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{text-align:left;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);transition:transform .35s cubic-bezier(.2,.9,.3,1),border-color .3s,box-shadow .3s;position:relative}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--volt) 60%,var(--line));box-shadow:0 24px 60px #00000088}
+.cov{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0e0e12}
+.cov>*{position:absolute}
+.cov1::before{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,var(--volt),transparent 28%,var(--mag) 46%,transparent 62%,var(--blue) 80%,transparent);animation:spin var(--spd,7s) linear infinite}
+.cov1::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#0b0b0e 1.3px,transparent 1.4px);background-size:8px 8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cov2{background:repeating-linear-gradient(115deg,#101014 0 20px,#1a1a20 20px 40px);animation:slide var(--spd,8s) linear infinite;background-size:200% 200%}
+@keyframes slide{from{background-position:0 0}to{background-position:160px 0}}
+.cov2 b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--disp);font-size:clamp(70px,9vw,130px);color:var(--blue);text-shadow:6px 6px 0 var(--mag)}
+.cov3::before{content:"";position:absolute;inset:-20%;background:repeating-radial-gradient(circle at 50% 55%,var(--blue) 0 2px,transparent 2px 30px);animation:pulse var(--spd,5s) ease-in-out infinite}
+.cov3::after{content:"";position:absolute;left:50%;top:55%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--volt);box-shadow:0 0 30px var(--volt)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.cov4{display:flex;align-items:flex-end;justify-content:center;gap:7px;padding:0 20px 18px;background:#0e0e12}
+.cov4 i{position:relative;flex:1;max-width:26px;background:linear-gradient(180deg,var(--mag),var(--volt));border-radius:6px 6px 0 0;animation:eq var(--spd,1.6s) ease-in-out infinite alternate;height:30%}
+@keyframes eq{from{height:12%}to{height:88%}}
+.card:hover .cov{--spd:1.1s}
+.card:hover .cov4{--spd:.5s}
+.card-meta{display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
+.card-meta h3{font-family:var(--disp);font-size:19px;text-transform:uppercase}
+.card-meta p{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.14em;margin-top:6px}
+.card-arrow{font-size:22px;color:var(--volt);transform:translate(-6px,6px);opacity:.4;transition:.3s}
+.card:hover .card-arrow{transform:translate(0,0);opacity:1}
+.manifesto{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;margin:110px 0}
+.mani-left{position:sticky;top:100px;align-self:start}
+.mani-left h2{font-family:var(--disp);font-size:clamp(32px,4vw,52px);line-height:1.04;text-transform:uppercase}
+.mani-left h2 i{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--volt);transition:-webkit-text-stroke .6s}
+.mani-left p{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.2em;margin-top:18px}
+.principle{border-top:1px solid var(--line);padding:26px 0 30px}
+.principle:last-child{border-bottom:1px solid var(--line)}
+.principle b{font-family:var(--mono);font-size:11px;color:var(--volt);letter-spacing:.2em;transition:color .6s}
+.principle h3{font-size:22px;font-weight:700;margin:10px 0 8px}
+.principle p{color:var(--dim);font-size:14.5px;line-height:1.7;max-width:520px}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 110px}
+.counter{border:1px solid var(--line);border-radius:16px;padding:26px 20px;background:var(--panel);text-align:center}
+.counter b{display:block;font-family:var(--disp);font-size:clamp(30px,4vw,46px);color:var(--volt);transition:color .6s}
+.counter span{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.22em}
+.contact{padding:100px 26px 40px;text-align:center;position:relative;overflow:hidden}
+.contact .kicker{justify-content:center}
+.big-link{display:inline-block;font-family:var(--disp);font-size:clamp(38px,7.5vw,104px);line-height:1;text-transform:uppercase;position:relative;color:transparent;-webkit-text-stroke:1.5px var(--txt);transition:.35s}
+.big-link:hover{color:var(--volt);-webkit-text-stroke:1.5px var(--volt);text-shadow:0 0 60px color-mix(in srgb,var(--volt) 55%,transparent)}
+.contact p{color:var(--dim);margin:26px auto 0;max-width:440px;font-size:14.5px;line-height:1.7}
+.email-line{font-family:var(--mono);font-size:13px;color:var(--volt);margin-top:22px;display:inline-block;border-bottom:1px dashed var(--volt);padding-bottom:3px;transition:color .6s,border-color .6s}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.12em}
+footer a:hover{color:var(--volt)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+#cursor{position:fixed;z-index:120;width:8px;height:8px;border-radius:50%;background:var(--volt);pointer-events:none;transform:translate(-50%,-50%);transition:background .6s;display:none}
+#ring{position:fixed;z-index:119;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--volt);pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .6s,background .25s;display:none}
+#ring.big{width:64px;height:64px;background:color-mix(in srgb,var(--volt) 14%,transparent)}
+.pscrim{position:fixed;inset:0;z-index:110;background:#0b0b0ecc;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+.pscrim.open{display:flex}
+.pmodal{width:min(560px,94vw);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;position:relative;max-height:90vh;overflow-y:auto}
+.pmodal .x{position:absolute;top:16px;right:16px;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;color:var(--dim);transition:.2s}
+.pmodal .x:hover{color:var(--red);border-color:var(--red)}
+.pmodal h3{font-family:var(--disp);font-size:32px;text-transform:uppercase;color:var(--volt)}
+.pmodal .ptag{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.18em;margin:10px 0 16px}
+.pmodal .pdesc{color:#c9c7cf;font-size:14.5px;line-height:1.75}
+.pserv{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 24px}
+.pserv span{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);padding:7px 11px;border-radius:99px;color:var(--dim)}
+.pcta{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;color:#101200;background:var(--volt);padding:13px 20px;border-radius:99px}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .grid{grid-template-columns:1fr}
+  .manifesto{grid-template-columns:1fr;gap:26px}
+  .mani-left{position:static}
+  .counters{grid-template-columns:1fr 1fr}
+  .hero{padding-top:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tick-track,.ghost,.cov1::before,.cov2,.cov3::before,.cov4 i,.scrollcue{animation:none!important}
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div id="cursor"></div><div id="ring"></div>
+<nav>
+  <a class="back" href="https://architgore050.github.io/mesmerize-lab-2/index.html">✳ VOL.II</a>
+  <a class="logo" href="#top">KINETIQ<i>✳</i></a>
+  <div class="nav-links">
+    <a href="#work" data-sec="work">WORK</a><a href="#manifesto" data-sec="manifesto">MANIFESTO</a><a href="#contact" data-sec="contact">CONTACT</a>
+  </div>
+  <div class="nav-right">
+    <button class="snd" id="sndBtn" aria-pressed="true">SOUND ON</button>
+    <a class="nav-cta magnet" href="#contact"><span>START A PROJECT</span></a>
+  </div>
+  <div id="prog"></div>
+</nav>
+<section class="hero" id="top">
+  <div class="ghost" aria-hidden="true">KINETIC · KINETIC · KINETIC</div>
+  <div class="kicker">MOTION IDENTITY STUDIO · EST. 2019 · <b>OSLO / TOKYO / REMOTE</b></div>
+  <h1 class="stack">
+    <span class="l1">WE MAKE</span><br>
+    <span class="l2">BRANDS</span><br>
+    <span class="wordwrap"><span id="word" aria-live="polite">MOVE</span></span>
+  </h1>
+  <div class="hero-foot">
+    <p>KINETIQ is a motion-first identity studio. We design logos that <b>breathe</b>, type that <b>argues</b>, and launch films that <b>refuse to sit still</b> — because a brand that doesn't move doesn't exist.</p>
+    <a class="magnet" href="#work"><span>SEE THE WORK ↓</span></a>
+  </div>
+  <div class="scrollcue">SCROLL ↓</div>
+</section>
+<div class="tickers" aria-hidden="true">
+  <div class="ticker t1"><div class="tick-track">
+    <div class="tick-half"><span>Motion identity</span><span>✳</span><span>Kinetic type</span><span>✳</span><span>Title sequences</span><span>✳</span><span>Launch films</span><span>✳</span></div>
+    <div class="tick-half"><span>Motion identity</span><span>✳</span><span>Kinetic type</span><span>✳</span><span>Title sequences</span><span>✳</span><span>Launch films</span><span>✳</span></div>
+  </div></div>
+  <div class="ticker t2"><div class="tick-track">
+    <div class="tick-half"><span>Brand systems</span><span>◆</span><span>Stage visuals</span><span>◆</span><span>Product reels</span><span>◆</span><span>Sound design</span><span>◆</span></div>
+    <div class="tick-half"><span>Brand systems</span><span>◆</span><span>Stage visuals</span><span>◆</span><span>Product reels</span><span>◆</span><span>Sound design</span><span>◆</span></div>
+  </div></div>
+</div>
+<section id="work" class="wrap">
+  <div class="sec-head rv"><h2>SELECTED <i>WORK</i></h2><span>2024 — 2026 · FOUR OF TWENTY-THREE</span></div>
+  <div class="grid">
+    <button class="card rv" style="--d:.05s" data-proj="pulsar">
+      <div class="cov cov1"></div>
+      <div class="card-meta"><div><h3>Pulsar</h3><p>FESTIVAL IDENTITY · 2026</p></div><span class="card-arrow">↗</span></div>
+    </button>
+    <button class="card rv" style="--d:.12s" data-proj="helix">
+      <div class="cov cov2"><b>Aa</b></div>
+      <div class="card-meta"><div><h3>Helix</h3><p>KINETIC TYPE SPECIMEN · 2025</p></div><span class="card-arrow">↗</span></div>
+    </button>
+    <button class="card rv" style="--d:.05s" data-proj="orbital">
+      <div class="cov cov3"></div>
+      <div class="card-meta"><div><h3>Orbital</h3><p>LAUNCH CAMPAIGN · 2025</p></div><span class="card-arrow">↗</span></div>
+    </button>
+    <button class="card rv" style="--d:.12s" data-proj="static">
+      <div class="cov cov4"><i style="animation-delay:0s"></i><i style="animation-delay:-.2s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-1.1s"></i><i style="animation-delay:-.4s"></i><i style="animation-delay:-.8s"></i><i style="animation-delay:-.1s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-1s"></i></div>
+      <div class="card-meta"><div><h3>Static</h3><p>RECORD LABEL REBRAND · 2024</p></div><span class="card-arrow">↗</span></div>
+    </button>
+  </div>
+</section>
+<section id="manifesto" class="wrap manifesto">
+  <div class="mani-left rv">
+    <h2>MOTION IS<br>NOT DECORATION.<br><i>IT IS MEANING.</i></h2>
+    <p>THE KINETIQ MANIFESTO · FOUR RULES</p>
+  </div>
+  <div>
+    <div class="principle rv"><b>01</b><h3>A logo is a verb.</h3><p>If your mark can't flex, bounce, dissolve or snap, it isn't an identity — it's a sticker. We choreograph every asset from the first sketch.</p></div>
+    <div class="principle rv" style="--d:.06s"><b>02</b><h3>Easing is a voice.</h3><p>A brand that snaps is confident. A brand that drifts is calm. We pick curves the way copywriters pick words — deliberately, and never by default.</p></div>
+    <div class="principle rv" style="--d:.12s"><b>03</b><h3>Ship the system, not the video.</h3><p>One beautiful reel is a trick. A motion language with tokens, durations and rules is an asset. We hand over the grammar, not just the sentence.</p></div>
+    <div class="principle rv" style="--d:.18s"><b>04</b><h3>Sixty frames or apology.</h3><p>Performance is a design material. If it stutters on a mid-range phone, it isn't finished. We profile like we kern.</p></div>
+  </div>
+</section>
+<div class="wrap counters">
+  <div class="counter rv"><b data-count="128">0</b><span>PROJECTS SHIPPED</span></div>
+  <div class="counter rv" style="--d:.06s"><b data-count="23">0</b><span>MOTION AWARDS</span></div>
+  <div class="counter rv" style="--d:.12s"><b data-count="60">0</b><span>FRAMES / SECOND</span></div>
+  <div class="counter rv" style="--d:.18s"><b>∞</b><span>ESPRESSO SHOTS</span></div>
+</div>
+<section id="contact" class="contact">
+  <div class="kicker rv">GOT SOMETHING THAT SHOULD MOVE?</div>
+  <a class="big-link rv" style="--d:.08s" href="mailto:hello@kinetiq.studio">LET'S MAKE<br>IT MOVE.</a>
+  <p class="rv" style="--d:.16s">Tell us what you're launching, rebranding or resurrecting. We reply within 48 hours — usually with a storyboard attached.</p>
+  <a class="email-line rv" style="--d:.22s" href="mailto:hello@kinetiq.studio">hello@kinetiq.studio</a>
+</section>
+<footer>
+  <span>© 2026 KINETIQ STUDIO · OSLO / TOKYO</span>
+  <span>STUDY 03 · <a href="https://architgore050.github.io/mesmerize-lab-2/index.html">MESMERIZE VOL.II</a> · <a href="https://github.com/architgore050/mesmerize-lab-2" target="_blank" rel="noopener">GITHUB ↗</a></span>
+</footer>
+<div class="pscrim" id="pscrim">
+  <div class="pmodal" role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <button class="x" id="p-close" aria-label="Close">✕</button>
+    <h3 id="p-title">—</h3>
+    <div class="ptag" id="p-tag">—</div>
+    <p class="pdesc" id="p-desc">—</p>
+    <div class="pserv" id="p-serv"></div>
+    <a class="pcta" id="p-cta" href="#contact">START SOMETHING SIMILAR →</a>
+  </div>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- audio ---------- */
+let AC=null,soundOn=true;
+function ensureAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
+addEventListener("pointerdown",()=>{ensureAudio();if(AC&&AC.state==="suspended")AC.resume();},{once:true});
+function blip(freq,dur,type,gain){
+  if(!AC||!soundOn||AC.state!=="running")return;
+  const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(40,freq*.4),t+dur);
+  g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.02);
+}
+$("sndBtn").addEventListener("click",()=>{soundOn=!soundOn;ensureAudio();if(AC&&AC.state==="suspended")AC.resume();
+  const b=$("sndBtn");b.textContent=soundOn?"SOUND ON":"SOUND OFF";b.classList.toggle("off",!soundOn);b.setAttribute("aria-pressed",String(soundOn));});
+/* ---------- rotating word ---------- */
+const WORDS=[["MOVE","#d8ff3a"],["BURN","#ff4d2e"],["SING","#4d7cff"],["SPIN","#ff2e88"],["BREATHE","#3de8c8"]];
+let wi=0,cycling=false;
+function setWord(txt){
+  const w=$("word");w.textContent="";
+  for(const ch of txt){const s=document.createElement("span");s.textContent=ch;w.appendChild(s);}
+}
+setWord(WORDS[0][0]);
+function cycle(){
+  if(document.hidden||cycling||reduced)return;
+  cycling=true;
+  const spans=[...$("word").children];
+  spans.forEach((s,i)=>{s.style.transitionDelay=(i*35)+"ms";s.classList.add("out");});
+  blip(190,.09,"square",.045);
+  setTimeout(()=>{
+    wi=(wi+1)%WORDS.length;
+    const [txt,col]=WORDS[wi];
+    document.documentElement.style.setProperty("--volt",col);
+    setWord(txt);
+    const ns=[...$("word").children];
+    ns.forEach(s=>s.classList.add("pre"));
+    void $("word").offsetWidth;
+    ns.forEach((s,i)=>{s.style.transitionDelay=(i*35)+"ms";s.classList.remove("pre");});
+    setTimeout(()=>{cycling=false;},650);
+  },520);
+}
+setInterval(cycle,2600);
+/* ---------- scroll velocity + progress ---------- */
+let lastY=scrollY,vel=0;
+const t1=document.querySelector(".t1"),t2=document.querySelector(".t2"),ghost=document.querySelector(".ghost");
+function tick(){
+  requestAnimationFrame(tick);
+  const y=scrollY;
+  vel+=((y-lastY)-vel)*.12;lastY=y;
+  const sk=Math.max(-5,Math.min(5,vel*.06));
+  if(!reduced){
+    t1.style.transform=`rotate(-1.6deg) skewY(${sk}deg)`;
+    t2.style.transform=`rotate(1.1deg) skewY(${sk}deg)`;
+    ghost.style.setProperty("--sk",sk+"deg");
+  }
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $("prog").style.width=(h>0?(y/h)*100:0)+"%";
+}
+requestAnimationFrame(tick);
+/* ---------- reveals + counters + nav state ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count,t0=performance.now();
+  (function step(now){
+    const k=Math.min((now-t0)/1300,1),ease=1-Math.pow(1-k,3);
+    el.textContent=Math.round(end*ease);
+    if(k<1)requestAnimationFrame(step);
+  })(t0);
+}),{threshold:.6});
+document.querySelectorAll("[data-count]").forEach(el=>cio.observe(el));
+const secs=["work","manifesto","contact"];
+const nio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("cur",a.dataset.sec===e.target.id));
+  }
+}),{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(id=>nio.observe($(id)));
+/* ---------- custom cursor + magnets ---------- */
+if(matchMedia("(pointer: fine)").matches&&!reduced){
+  document.body.classList.add("has-cursor");
+  const dot=$("cursor"),ring=$("ring");
+  dot.style.display=ring.style.display="block";
+  let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+  addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px";});
+  (function cl(){requestAnimationFrame(cl);rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+"px";ring.style.top=ry+"px";})();
+  document.querySelectorAll("a,button,.card").forEach(el=>{
+    el.addEventListener("mouseenter",()=>{ring.classList.add("big");if(el.classList.contains("card"))blip(660,.05,"sine",.02);});
+    el.addEventListener("mouseleave",()=>ring.classList.remove("big"));
+  });
+  document.querySelectorAll(".magnet").forEach(m=>{
+    const inner=m.querySelector("span");
+    m.addEventListener("mousemove",e=>{
+      const r=m.getBoundingClientRect();
+      inner.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`;
+    });
+    m.addEventListener("mouseleave",()=>inner.style.transform="translate(0,0)");
+  });
+}
+/* ---------- project modal ---------- */
+const PROJ={
+  pulsar:{t:"Pulsar",tag:"FESTIVAL IDENTITY · 2026",d:"A three-day electronic festival in a decommissioned power plant. We built an identity that behaves like the lineup: one conic engine, twelve stage idents, and a ticket that animates its own seat map. Attendance up 41%; the logo literally spins on the wristband.",s:["Motion identity","Stage visuals","Ticket system","Wayfinding"]},
+  helix:{t:"Helix",tag:"KINETIC TYPE SPECIMEN · 2025",d:"A variable-font foundry asked for a specimen site. We gave every axis a personality: weight argues, slant flirts, optical size whispers. The specimen earned a Type Directors Club mention and tripled trial downloads.",s:["Kinetic type","WebGL specimen","Foundry site"]},
+  orbital:{t:"Orbital",tag:"LAUNCH CAMPAIGN · 2025",d:"A smallsat startup with one rocket and no brand. We designed the countdown as a design system — rings, telemetry, and a mark that only completes at T-0. Their launch film opened with our titles; the round closed oversubscribed.",s:["Launch film","Brand system","Countdown engine"]},
+  static:{t:"Static",tag:"RECORD LABEL REBRAND · 2024",d:"Forty years of back catalogue, zero motion language. We rebuilt the label around a living equalizer — every release gets a waveform ident generated from its own master. Vinyl sleeves now ship with an AR trigger.",s:["Rebrand","Waveform idents","AR sleeves","Sound design"]}
+};
+let pFocus=null;
+function openProj(key){
+  const p=PROJ[key];if(!p)return;
+  pFocus=document.activeElement;
+  $("p-title").textContent=p.t;$("p-tag").textContent=p.tag;$("p-desc").textContent=p.d;
+  $("p-serv").innerHTML=p.s.map(x=>"<span>"+x+"</span>").join("");
+  $("pscrim").classList.add("open");setTimeout(()=>$("p-close").focus(),50);
+}
+function closeProj(){$("pscrim").classList.remove("open");if(pFocus)pFocus.focus();}
+document.querySelectorAll("[data-proj]").forEach(c=>c.addEventListener("click",()=>openProj(c.dataset.proj)));
+$("p-close").addEventListener("click",closeProj);
+$("pscrim").addEventListener("click",e=>{if(e.target===$("pscrim"))closeProj();});
+$("p-cta").addEventListener("click",closeProj);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("pscrim").classList.contains("open"))closeProj();});
+</script>
+</body>
+</html>
