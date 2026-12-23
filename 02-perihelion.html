@@ -129,6 +129,7 @@ select{width:100%;background:#151024;color:var(--txt);border:1px solid var(--lin
 .tgrid div small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.2em;margin-bottom:4px}
 .barcode{margin-top:18px;height:34px;background:repeating-linear-gradient(90deg,var(--txt) 0 2px,transparent 2px 5px,var(--txt) 5px 6px,transparent 6px 11px);opacity:.7;border-radius:4px}
 .tnote{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:14px;line-height:1.8}
+.app.no-rail{grid-template-columns:1fr!important;grid-template-rows:1fr!important}
 @media (max-width:920px){
   .app{grid-template-columns:1fr;grid-template-rows:1fr minmax(150px,38vh)}
   .rail{border-left:0;border-top:1px solid var(--line)}
@@ -271,7 +272,7 @@ const $=id=>document.getElementById(id);
 const stage=$("stage");
 let toastT=0;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2400);}
-function showFallback(msg){$("fallback").style.display="flex";$("fallback-msg").textContent=msg;const r=document.querySelector(".rail");if(r)r.style.display="none";window.__phReady=true;}
+function showFallback(msg){$("fallback").style.display="flex";$("fallback-msg").textContent=msg;const r=document.querySelector(".rail");if(r)r.style.display="none";document.querySelector(".app").classList.add("no-rail");window.__phReady=true;}
 
 /* ---------- audio: deep-space drone ---------- */
 let AC=null,master=null,oscA=null,oscB=null,soundOn=true;
@@ -599,6 +600,9 @@ function loop(){
 }
 loop();
 window.__phReady=true;
+$("fallback").style.display="none";
+const railEl=document.querySelector(".rail");if(railEl)railEl.style.display="";
+document.querySelector(".app").classList.remove("no-rail");
 </script>
 </body>
 </html>
